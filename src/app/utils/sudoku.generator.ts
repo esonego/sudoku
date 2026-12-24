@@ -1,3 +1,4 @@
+
 import { SudokuBoard } from '../models/sudoku.model';
 
 export class SudokuGenerator {
@@ -26,9 +27,7 @@ export class SudokuGenerator {
 
         for (let i = 0; i < 3; i++) {
             for (let j = 0; j < 3; j++) {
-                if (
-                    board[startRow + i][startCol + j] === num
-                ) {
+                if (board[startRow + i][startCol + j] === num) {
                     return false;
                 }
             }
@@ -37,16 +36,23 @@ export class SudokuGenerator {
         return true;
     }
 
-
-    static generateBoard(): SudokuBoard {
-        const board: SudokuBoard = Array.from(
+    static createEmptyBoard(): SudokuBoard {
+        return Array.from(
             { length: 9 },
             () => Array(9).fill(0)
         );
+    }
 
-        this.fillBoard(board);
+    static shuffleNumbers(): number[] {
+        const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-        return board;
+        for (let i = numbers.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+        }
+
+        return numbers;
     }
 
     static fillBoard(board: SudokuBoard): boolean {
@@ -56,9 +62,7 @@ export class SudokuGenerator {
 
                 if (board[row][col] === 0) {
 
-                    const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-
-                    numbers.sort(() => Math.random() - 0.5);
+                    const numbers = this.shuffleNumbers();
 
                     for (const num of numbers) {
 
@@ -80,5 +84,33 @@ export class SudokuGenerator {
         }
 
         return true;
+    }
+
+    static generateBoard(): SudokuBoard {
+        const board = this.createEmptyBoard();
+
+        this.fillBoard(board);
+
+        return board;
+    }
+
+    static generatePuzzle(emptyCells: number = 40): SudokuBoard {
+
+        const board = this.generateBoard();
+
+        let removed = 0;
+
+        while (removed < emptyCells) {
+
+            const row = Math.floor(Math.random() * 9);
+            const col = Math.floor(Math.random() * 9);
+
+            if (board[row][col] !== 0) {
+                board[row][col] = 0;
+                removed++;
+            }
+        }
+
+        return board;
     }
 }
