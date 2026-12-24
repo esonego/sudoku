@@ -23,5 +23,9 @@
   "devDependencies": {
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/core": "^22.3.4"
   }
 }
