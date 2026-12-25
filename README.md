@@ -1,0 +1,37 @@
+## Sobre o projeto
+
+Sudoku desenvolvido em Typescrit para exercitar o recicíono lógico e pensamento.
+
+Para ser algo simples, intuitivo e fácil de utilizar!
+
+## Tecnologias utilizadas
+<p align="left"><img src="https://skillicons.dev/icons?i=nodejs,npm,vite,html,css,angular,typescript" /> </p>
+
+## Como executar
+
+1) Clone o repositório
+   ````
+   git clone https://github.com/esonego/sudoku.git
+
+2) Entre no caminho
+   ````
+    cd sudoku
+
+3) Instale as dependências
+   ````
+    npm install
+
+4) Execute a aplicação
+   ````
+    npm run dev
+
+## Estrutura do projeto
+
+````
+sudoku/
+├── src/                # Código-fonte da aplicação
+├── dist/               # Arquivos compilados
+├── index.html          # Página principal
+├── package.json        # Configurações e dependências
+├── package-lock.json   # Controle das dependências
+└── README.md           # Documentação
