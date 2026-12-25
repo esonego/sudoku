@@ -8,6 +8,7 @@ if (!app) {
 
 let board = SudokuGenerator.generatePuzzle(40);
 let selectedNumber: number | null = null;
+let selectedCell: { row: number; col: number } | null = null;
 
 function renderBoard(): void {
     app!.innerHTML = `
@@ -57,6 +58,15 @@ function renderBoard(): void {
             });
 
             button.classList.add('selected');
+
+            if (selectedCell !== null) {
+                board[selectedCell.row][selectedCell.col] = selectedNumber;
+
+                selectedCell = null;
+                selectedNumber = null;
+
+                renderBoard();
+            }
         });
     });
 
@@ -71,13 +81,10 @@ function renderBoard(): void {
                 return;
             }
 
-            if (selectedNumber === null) {
-                return;
-            }
+            selectedCell = { row, col };
 
-            board[row][col] = selectedNumber;
-            selectedNumber = null; // limpa a selecao
-            renderBoard();
+            cells.forEach(c => c.classList.remove('selected-cell'));
+            cell.classList.add('selected-cell');
         });
     });
 
