@@ -76,7 +76,7 @@ function renderBoard(): void {
             }
 
             board[row][col] = selectedNumber;
-
+            selectedNumber = null; // limpa a selecao
             renderBoard();
         });
     });
