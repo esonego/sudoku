@@ -24,7 +24,9 @@ export class SudokuComponent {
         initialBoard: SudokuBoard,
         selectedCell: SelectedCell | null,
         selectedNumber: number | null,
-        notification: string | null
+        notification: string | null,
+        isComplete: boolean,
+        isWon: boolean
     ): void {
         this.app.innerHTML = `
         <h1>Exercite o cérebro!</h1>
