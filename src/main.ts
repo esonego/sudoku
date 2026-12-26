@@ -94,7 +94,7 @@ function handleValidate(): void {
 
     if (isCorrect) {
         isWon = true;
-        notification = 'Boa! Você resolveu o Sudoku 100%!';
+        notification = 'Boa! Você completou o Sudoku :)';
     } else {
         notification =
             'Ainda existem está faltando algo :( Corrija o tabuleiro e tente outra vez!';
