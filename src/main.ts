@@ -12,6 +12,7 @@ if (!app) {
 
 let board = SudokuGenerator.generatePuzzle(40);
 let initialBoard = board.map(row => [...row]);
+let notification: string | null = null;
 
 let selectedNumber: number | null = null;
 let selectedCell: SelectedCell | null = null;
@@ -19,7 +20,8 @@ let selectedCell: SelectedCell | null = null;
 const sudokuComponent = new SudokuComponent(app, {
     onCellSelect: handleCellSelect,
     onNumberSelect: handleNumberSelect,
-    onNewGame: handleNewGame
+    onNewGame: handleNewGame,
+    onDismissNotification: handleDismissNotification
 });
 
 function render(): void {
@@ -27,7 +29,8 @@ function render(): void {
         board,
         initialBoard,
         selectedCell,
-        selectedNumber
+        selectedNumber,
+        notification
     );
 }
 
@@ -52,13 +55,18 @@ function handleNumberSelect(number: number): void {
 
             selectedCell = null;
             selectedNumber = null;
+            notification = null;
         } else {
-            alert(
-                'Número inválido! Já existe esse número na linha, coluna ou quadrante.'
-            );
+            notification =
+                'Número inválido! Já existe esse número na linha, coluna ou quadrante.';
         }
     }
 
+    render();
+}
+
+function handleDismissNotification(): void {
+    notification = null;
     render();
 }
 
@@ -68,6 +76,7 @@ function handleNewGame(): void {
 
     selectedNumber = null;
     selectedCell = null;
+    notification = null;
 
     render();
 }
