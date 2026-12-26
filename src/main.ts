@@ -7,6 +7,7 @@ if (!app) {
 }
 
 let board = SudokuGenerator.generatePuzzle(40);
+let initialBoard = board.map(row => [...row]);
 let selectedNumber: number | null = null;
 let selectedCell: { row: number; col: number } | null = null;
 
@@ -56,13 +57,23 @@ function renderBoard(): void {
 
             button.classList.add('selected');
 
-            if (selectedCell !== null) {
-                board[selectedCell.row][selectedCell.col] = selectedNumber;
+            if (selectedCell !== null && selectedNumber !== null) {
+                const { row, col } = selectedCell;
 
-                selectedCell = null;
-                selectedNumber = null;
+                if (initialBoard[row][col] !== 0) {
+                    return;
+                }
 
-                renderBoard();
+                if (SudokuGenerator.isValid(board, row, col, selectedNumber)) {
+                    board[row][col] = selectedNumber;
+
+                    selectedCell = null;
+                    selectedNumber = null;
+
+                    renderBoard();
+                } else {
+                    alert('Número inválido! Já existe esse número na linha, coluna ou quadrado menor.');
+                }
             }
         });
     });
@@ -91,6 +102,8 @@ function renderBoard(): void {
     app!.querySelector('#new-game')!
         .addEventListener('click', () => {
             board = SudokuGenerator.generatePuzzle(40);
+            initialBoard = board.map(row => [...row]);
+
             selectedNumber = null;
             selectedCell = null;
 
