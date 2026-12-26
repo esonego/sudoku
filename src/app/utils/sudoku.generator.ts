@@ -121,4 +121,27 @@ export class SudokuGenerator {
 
         return board;
     }
+
+    static generateGame(emptyCells: number = 40): {
+        board: SudokuBoard;
+        solution: SudokuBoard;
+    } {
+        const solution = this.generateBoard();
+
+        const board = solution.map(row => [...row]);
+
+        let removed = 0;
+
+        while (removed < emptyCells) {
+            const row = Math.floor(Math.random() * 9);
+            const col = Math.floor(Math.random() * 9);
+
+            if (board[row][col] !== 0) {
+                board[row][col] = 0;
+                removed++;
+            }
+        }
+
+        return { board, solution };
+    }
 }
