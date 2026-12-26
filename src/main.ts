@@ -10,19 +10,27 @@ if (!app) {
     throw new Error('Elemento #app não encontrado');
 }
 
-let board = SudokuGenerator.generatePuzzle(40);
+let game = SudokuGenerator.generateGame(40);
+let board = game.board;
+let solution = game.solution;
 let initialBoard = board.map(row => [...row]);
-let notification: string | null = null;
-
 let selectedNumber: number | null = null;
 let selectedCell: SelectedCell | null = null;
-
+let notification: string | null = null;
+let isWon = false;
 const sudokuComponent = new SudokuComponent(app, {
     onCellSelect: handleCellSelect,
     onNumberSelect: handleNumberSelect,
     onNewGame: handleNewGame,
-    onDismissNotification: handleDismissNotification
+    onDismissNotification: handleDismissNotification,
+    onValidate: handleValidate
 });
+
+function isBoardComplete(): boolean {
+    return board.every(row =>
+        row.every(number => number !== 0)
+    );
+}
 
 function render(): void {
     sudokuComponent.render(
@@ -30,12 +38,14 @@ function render(): void {
         initialBoard,
         selectedCell,
         selectedNumber,
-        notification
+        notification,
+        isBoardComplete(),
+        isWon
     );
 }
 
 function handleCellSelect(row: number, col: number): void {
-    if (initialBoard[row][col] !== 0) {
+    if (isWon || initialBoard[row][col] !== 0) {
         return;
     }
 
@@ -45,21 +55,49 @@ function handleCellSelect(row: number, col: number): void {
 }
 
 function handleNumberSelect(number: number): void {
-    selectedNumber = number;
+    if (isWon || selectedCell === null) {
+        return;
+    }
 
-    if (selectedCell !== null) {
-        const { row, col } = selectedCell;
+    const { row, col } = selectedCell;
 
-        if (SudokuGenerator.isValid(board, row, col, number)) {
-            board[row][col] = number;
+    if (initialBoard[row][col] !== 0) {
+        return;
+    }
 
-            selectedCell = null;
-            selectedNumber = null;
-            notification = null;
-        } else {
-            notification =
-                'Número inválido! Já existe esse número na linha, coluna ou quadrante.';
-        }
+    if (SudokuGenerator.isValid(board, row, col, number)) {
+        board[row][col] = number;
+
+        selectedCell = null;
+        selectedNumber = null;
+        notification = null;
+    } else {
+        selectedNumber = number;
+
+        notification =
+            'Número errado! Já existe esse número na linha, coluna ou quadrado.';
+    }
+
+    render();
+}
+
+function handleValidate(): void {
+    if (!isBoardComplete() || isWon) {
+        return;
+    }
+
+    const isCorrect = board.every((row, rowIndex) =>
+        row.every((number, colIndex) =>
+            number === solution[rowIndex][colIndex]
+        )
+    );
+
+    if (isCorrect) {
+        isWon = true;
+        notification = 'Boa! Você resolveu o Sudoku 100%!';
+    } else {
+        notification =
+            'Ainda existem está faltando algo :( Corrija o tabuleiro e tente outra vez!';
     }
 
     render();
@@ -71,12 +109,16 @@ function handleDismissNotification(): void {
 }
 
 function handleNewGame(): void {
-    board = SudokuGenerator.generatePuzzle(40);
+    game = SudokuGenerator.generateGame(40);
+
+    board = game.board;
+    solution = game.solution;
     initialBoard = board.map(row => [...row]);
 
     selectedNumber = null;
     selectedCell = null;
     notification = null;
+    isWon = false;
 
     render();
 }
