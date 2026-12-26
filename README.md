@@ -1,4 +1,5 @@
 ## Sobre o projeto
+[![Versão](https://img.shields.io/github/v/release/esonego/sudoku?label=vers%C3%A3o)](https://github.com/esonego/sudoku/releases/latest)
 
 Sudoku desenvolvido em Typescrit para exercitar o recicíono lógico e pensamento.
 
