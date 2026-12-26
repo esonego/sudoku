@@ -68,22 +68,20 @@ export class SudokuComponent {
         ).join('')}
         </div>
 
-        <div id="number-selector">
-            ${Array.from({ length: 9 }, (_, i) => i + 1)
-            .map(num => `
-                    <button
-                        class="number ${selectedNumber === num ? 'selected' : ''}"
-                        data-number="${num}"
-                        type="button"
-                    >
-                        ${num}
-                    </button>
-                `).join('')}
+        <div class="game-actions">
+            <button
+                id="validate"
+                type="button"
+                ${!isComplete || isWon ? 'disabled' : ''}>
+                Confirmar resposta
+            </button>
+        
+            ${isWon ? `
+                <button id="new-game" type="button">
+                    Jogar novamente
+                </button>
+            ` : ''}
         </div>
-
-        <button id="new-game" type="button">
-            Novo Sudoku
-        </button>
     `;
 
         this.bindEvents();
@@ -121,6 +119,12 @@ export class SudokuComponent {
             .querySelector<HTMLButtonElement>('#new-game')
             ?.addEventListener('click', () => {
                 this.events.onNewGame();
+            });
+
+        this.app
+            .querySelector<HTMLButtonElement>('#validate')
+            ?.addEventListener('click', () => {
+                this.events.onValidate();
             });
     }
 }
