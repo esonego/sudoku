@@ -9,6 +9,7 @@ export interface SudokuEvents {
     onCellSelect: (row: number, col: number) => void;
     onNumberSelect: (number: number) => void;
     onNewGame: () => void;
+    onDismissNotification: () => void;
 }
 
 export class SudokuComponent {
@@ -21,13 +22,28 @@ export class SudokuComponent {
         board: SudokuBoard,
         initialBoard: SudokuBoard,
         selectedCell: SelectedCell | null,
-        selectedNumber: number | null
+        selectedNumber: number | null,
+        notification: string | null
     ): void {
         this.app.innerHTML = `
-            <h1>Meu Sudoku</h1>
+        <h1>Meu Sudoku</h1>
 
-            <div id="board">
-                ${board.map((row, rowIndex) =>
+        ${notification ? `
+            <div class="notification">
+                <span>${notification}</span>
+
+                <button
+                    class="notification-close"
+                    type="button"
+                    aria-label="Fechar aviso"
+                >
+                    &times;
+                </button>
+            </div>
+        ` : ''}
+
+        <div id="board">
+            ${board.map((row, rowIndex) =>
             row.map((num, colIndex) => {
                 const isFixed = initialBoard[rowIndex][colIndex] !== 0;
                 const isSelected =
@@ -35,37 +51,37 @@ export class SudokuComponent {
                     selectedCell?.col === colIndex;
 
                 return `
-                            <div
-                                class="cell
-                                    ${isFixed ? 'fixed' : ''}
-                                    ${isSelected ? 'selected-cell' : ''}"
-                                data-row="${rowIndex}"
-                                data-col="${colIndex}"
-                            >
-                                ${num === 0 ? '' : num}
-                            </div>
-                        `;
+                        <div
+                            class="cell
+                                ${isFixed ? 'fixed' : ''}
+                                ${isSelected ? 'selected-cell' : ''}"
+                            data-row="${rowIndex}"
+                            data-col="${colIndex}"
+                        >
+                            ${num === 0 ? '' : num}
+                        </div>
+                    `;
             }).join('')
         ).join('')}
-            </div>
+        </div>
 
-            <div id="number-selector">
-                ${Array.from({ length: 9 }, (_, i) => i + 1)
+        <div id="number-selector">
+            ${Array.from({ length: 9 }, (_, i) => i + 1)
             .map(num => `
-                        <button
-                            class="number ${selectedNumber === num ? 'selected' : ''}"
-                            data-number="${num}"
-                            type="button"
-                        >
-                            ${num}
-                        </button>
-                    `).join('')}
-            </div>
+                    <button
+                        class="number ${selectedNumber === num ? 'selected' : ''}"
+                        data-number="${num}"
+                        type="button"
+                    >
+                        ${num}
+                    </button>
+                `).join('')}
+        </div>
 
-            <button id="new-game" type="button">
-                Novo Sudoku
-            </button>
-        `;
+        <button id="new-game" type="button">
+            Novo Sudoku
+        </button>
+    `;
 
         this.bindEvents();
     }
@@ -80,6 +96,11 @@ export class SudokuComponent {
 
                 this.events.onCellSelect(row, col);
             });
+                this.app
+                .querySelector<HTMLButtonElement>('.notification-close')
+                ?.addEventListener('click', () => {
+                    this.events.onDismissNotification();
+                });
         });
 
         const numberButtons =
