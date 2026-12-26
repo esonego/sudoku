@@ -17,16 +17,13 @@ function renderBoard(): void {
         <div id="board">
             ${board.map((row, rowIndex) =>
         row.map((num, colIndex) => `
-                    <input
-                        class="cell"
-                        type="text"
-                        maxlength="1"
-                        readonly
-                        value="${num === 0 ? '' : num}"
+                    <div
+                        class="cell ${num !== 0 ? 'fixed' : ''}"
                         data-row="${rowIndex}"
                         data-col="${colIndex}"
-                        ${num !== 0 ? 'disabled' : ''}
-                    />
+                    >
+                        ${num === 0 ? '' : num}
+                    </div>
                 `).join('')
     ).join('')}
         </div>
@@ -70,7 +67,7 @@ function renderBoard(): void {
         });
     });
 
-    const cells = app!.querySelectorAll<HTMLInputElement>('.cell');
+    const cells = app!.querySelectorAll<HTMLDivElement>('.cell');
 
     cells.forEach(cell => {
         cell.addEventListener('click', () => {
@@ -83,7 +80,10 @@ function renderBoard(): void {
 
             selectedCell = { row, col };
 
-            cells.forEach(c => c.classList.remove('selected-cell'));
+            cells.forEach(c => {
+                c.classList.remove('selected-cell');
+            });
+
             cell.classList.add('selected-cell');
         });
     });
@@ -92,6 +92,8 @@ function renderBoard(): void {
         .addEventListener('click', () => {
             board = SudokuGenerator.generatePuzzle(40);
             selectedNumber = null;
+            selectedCell = null;
+
             renderBoard();
         });
 }
@@ -99,71 +101,113 @@ function renderBoard(): void {
 const style = document.createElement('style');
 
 style.textContent = `
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         font-family: Arial, sans-serif;
         text-align: center;
-        background: #f4f4f4;
+        background: #f1f3f8;
+        color: #222;
+    }
+
+    h1 {
+        margin-top: 35px;
+        font-size: 32px;
     }
 
     #board {
         display: grid;
-        grid-template-columns: repeat(9, 40px);
+        grid-template-columns: repeat(9, 45px);
+        grid-template-rows: repeat(9, 45px);
         width: fit-content;
-        margin: 30px auto 15px;
+        margin: 30px auto 20px;
         border: 3px solid #222;
+        background: #222;
     }
 
     .cell {
-        width: 38px;
-        height: 38px;
-        box-sizing: border-box;
-        text-align: center;
-        font-size: 20px;
-        border: 1px solid #aaa;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
         background: white;
-        color: #222;
+        color: #333;
+        border: 1px solid #ccc;
         cursor: pointer;
+        user-select: none;
+        transition: background 0.15s;
     }
 
-    .cell:disabled {
-        background: #ddd;
+    .cell.fixed {
+        background: #e8eaf0;
         color: #222;
-        opacity: 1;
         font-weight: bold;
+    }
+
+    .cell.selected-cell {
+        background: #a8d5ff;
+        border: 2px solid #2583db;
+    }
+
+    .cell[data-col="2"],
+    .cell[data-col="5"] {
+        border-right: 3px solid #222;
+    }
+
+    .cell[data-row="2"],
+    .cell[data-row="5"] {
+        border-bottom: 3px solid #222;
     }
 
     #number-selector {
         display: flex;
         justify-content: center;
         gap: 8px;
-        margin: 20px auto;
+        margin: 25px auto;
     }
 
     .number {
-        width: 40px;
-        height: 40px;
+        width: 43px;
+        height: 43px;
         font-size: 20px;
         font-weight: bold;
-        border: 1px solid #aaa;
-        border-radius: 5px;
+        border: none;
+        border-radius: 8px;
         cursor: pointer;
         background: white;
+        color: #333;
+        box-shadow: 0 2px 5px #00000015;
+        transition: 0.2s;
     }
 
     .number:hover {
-        background: #e0e0e0;
+        background: #dcecff;
+        transform: translateY(-2px);
     }
 
     .number.selected {
-        background: #333;
+        background: #2583db;
         color: white;
-        border-color: #333;
     }
 
     #new-game {
-        padding: 12px 24px;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 8px;
+        background: #2583db;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
         cursor: pointer;
-        margin-top: 10px;
+        transition: 0.2s;
+    }
+
+    #new-game:hover {
+        background: #1768b5;
     }
 `;
 

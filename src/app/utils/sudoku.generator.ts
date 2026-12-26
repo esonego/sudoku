@@ -3,6 +3,7 @@ import { SudokuBoard } from '../models/sudoku.model';
 
 export class SudokuGenerator {
 
+
     static isValid(
         board: SudokuBoard,
         row: number,
@@ -11,13 +12,13 @@ export class SudokuGenerator {
     ): boolean {
 
         for (let i = 0; i < 9; i++) {
-            if (board[row][i] === num) {
+            if (i !== col && board[row][i] === num) {
                 return false;
             }
         }
 
         for (let i = 0; i < 9; i++) {
-            if (board[i][col] === num) {
+            if (i !== row && board[i][col] === num) {
                 return false;
             }
         }
@@ -27,7 +28,14 @@ export class SudokuGenerator {
 
         for (let i = 0; i < 3; i++) {
             for (let j = 0; j < 3; j++) {
-                if (board[startRow + i][startCol + j] === num) {
+
+                const currentRow = startRow + i;
+                const currentCol = startCol + j;
+
+                if (
+                    (currentRow !== row || currentCol !== col) &&
+                    board[currentRow][currentCol] === num
+                ) {
                     return false;
                 }
             }
