@@ -68,6 +68,18 @@ export class SudokuComponent {
         ).join('')}
         </div>
 
+        <div id="number-selector">
+            ${Array.from({ length: 9 }, (_, i) => i + 1)
+                .map(num => `
+                <button
+                    class="number ${selectedNumber === num ? 'selected' : ''}"
+                    data-number="${num}"
+                    type="button">
+                    ${num}
+                </button>
+        `).join('')}
+        </div>
+
         <div class="game-actions">
             <button
                 id="validate"
