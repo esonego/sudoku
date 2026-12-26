@@ -26,7 +26,7 @@ export class SudokuComponent {
         notification: string | null
     ): void {
         this.app.innerHTML = `
-        <h1>Meu Sudoku</h1>
+        <h1>Exercite o cérebro!</h1>
 
         ${notification ? `
             <div class="notification">
