@@ -32,7 +32,7 @@ export class SudokuComponent {
         <h1>Exercite o cérebro!</h1>
 
         ${notification ? `
-            <div class="notification">
+            <div class="notification ${isWon ? 'success' : 'error'}">
                 <span>${notification}</span>
 
                 <button
