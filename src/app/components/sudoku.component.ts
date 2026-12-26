@@ -29,7 +29,7 @@ export class SudokuComponent {
         isWon: boolean
     ): void {
         this.app.innerHTML = `
-        <h1>Exercite o cérebro!</h1>
+        <h1>Exercite o cérebro com <span class="highlight">Sudoku Diário!</span></h1>
 
         ${notification ? `
             <div class="notification ${isWon ? 'success' : 'error'}">
