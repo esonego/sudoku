@@ -10,6 +10,7 @@ export interface SudokuEvents {
     onNumberSelect: (number: number) => void;
     onNewGame: () => void;
     onDismissNotification: () => void;
+    onValidate: () => void;
 }
 
 export class SudokuComponent {
