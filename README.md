@@ -6,7 +6,7 @@ Sudoku desenvolvido em Typescrit para exercitar o recicíono lógico e pensament
 Para ser algo simples, intuitivo e fácil de utilizar!
 
 ## Tecnologias utilizadas
-<p align="left"><img src="https://skillicons.dev/icons?i=nodejs,npm,vite,html,css,angular,typescript" /> </p>
+<p align="left"><img src="https://skillicons.dev/icons?i=nodejs,npm,vite,html,css,typescript" /> </p>
 
 ## Como executar
 
