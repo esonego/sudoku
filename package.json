@@ -1,32 +1,13 @@
 {
   "name": "sudoku",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/esonego/sudoku.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/esonego/sudoku/issues"
-  },
-  "homepage": "https://github.com/esonego/sudoku#readme",
   "devDependencies": {
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
-  },
-  "dependencies": {
-    "@angular/common": "^22.3.4",
-    "@angular/compiler": "^22.3.4",
-    "@angular/core": "^22.3.4",
-    "@angular/platform-browser": "^22.3.4"
   }
 }
