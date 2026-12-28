@@ -20,6 +20,9 @@ let notification: string | null = null;
 let isWon = false;
 let isStarted = false;
 let isDarkTheme = true;
+let elapsedSeconds = 0;
+let startTime: number | null = null;
+let timerInterval: number | null = null;
 
 const sudokuComponent = new SudokuComponent(app, {
     onCellSelect: handleCellSelect,
@@ -46,12 +49,14 @@ function render(): void {
         notification,
         isBoardComplete(),
         isWon,
-        isStarted
+        isStarted,
+        formatTime(elapsedSeconds)
     );
 }
 
 function handleStartGame(): void {
     isStarted = true;
+    startTimer();
     render();
 }
 
@@ -104,6 +109,7 @@ function handleValidate(): void {
 
     if (isCorrect) {
         isWon = true;
+        stopTimer();
         notification = 'Boa! Você completou o Sudoku :)';
     } else {
         notification =
@@ -131,6 +137,8 @@ function handleNewGame(): void {
     isWon = false;
     isStarted = false;
 
+    resetTimer();
+
     render();
 }
 
@@ -140,6 +148,47 @@ function toggleTheme(): void {
     document.body.classList.toggle('light-theme', !isDarkTheme);
 
     render();
+}
+
+function formatTime(seconds: number): string {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+
+    return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+}
+
+function startTimer(): void {
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+    }
+
+    startTime = Date.now();
+    elapsedSeconds = 0;
+
+    timerInterval = window.setInterval(() => {
+        if (startTime === null) {
+            return;
+        }
+
+        elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+        sudokuComponent.updateTimer(formatTime(elapsedSeconds));
+    }, 1000);
+}
+
+function stopTimer(): void {
+    if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+function resetTimer(): void {
+    stopTimer();
+
+    elapsedSeconds = 0;
+    startTime = null;
+
+    sudokuComponent.updateTimer('00:00');
 }
 
 render();
