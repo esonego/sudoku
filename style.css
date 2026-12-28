@@ -1,94 +1,105 @@
+
 * {
     box-sizing: border-box;
 }
 
 :root {
-    --background-color: #1e1e1e;
-    --text-color: #ffffff;
-    --card-background: #2d2d2d;
-    --border-color: #444444;
-    --hover-background: #3a3a3a;
+    color-scheme: dark;
 
-    --cell-background: #252525;
-    --cell-fixed-background: #383838;
-    --selected-background: #3b82f6;
-    --highlight-color: #60a5fa;
+    --background-color: #2D2D2D;
+    --text-color: #F0F0F0;
+
+    --card-background: #252525;
+    --border-color: #505050;
+    --grid-border: #181818;
+    --hover-background: #3A3A3A;
+
+    --cell-background: #353535;
+    --cell-text: #F0F0F0;
+    --cell-fixed-background: #454545;
+    --cell-fixed-text: #FFF4C2;
+
+    --selected-background: #FFF4C2;
+    --selected-text: #2D2D2D;
+    --selected-border: #E8D995;
+
+    --highlight-color: #FFF0B3;
+    --accent-color: #FFF0B3;
+    --accent-hover: #F5E5A5;
+
+    --number-background: #454545;
+    --number-text: #F0F0F0;
+
+    --button-background: #FFF0B3;
+    --button-text: #2D2D2D;
+    --button-hover: #F5E5A5;
 }
 
 body.light-theme {
-    --background-color: #f5f5f5;
-    --text-color: #2d2d2d;
-    --card-background: #ffffff;
-    --border-color: #dcdcdc;
-    --hover-background: #eeeeee;
+    color-scheme: light;
 
-    --cell-background: #ffffff;
-    --cell-fixed-background: #e8e8e8;
-    --selected-background: #bfdbfe;
-    --highlight-color: #2563eb;
+    --background-color: #F7F6F1;
+    --text-color: #30302D;
+
+    --card-background: #FFFFFF;
+    --border-color: #D9D7CE;
+    --grid-border: #BDBAAF;
+    --hover-background: #F4F0DF;
+
+    --cell-background: #FFFFFF;
+    --cell-text: #30302D;
+    --cell-fixed-background: #EAE8DF;
+    --cell-fixed-text: #665D3F;
+
+    --selected-background: #FFF1B8;
+    --selected-text: #30302D;
+    --selected-border: #E5D48E;
+
+    --highlight-color: #B59A4B;
+    --accent-color: #F5E6A8;
+    --accent-hover: #EEDD91;
+
+    --number-background: #FFFFFF;
+    --number-text: #30302D;
+
+    --button-background: #F5E6A8;
+    --button-text: #30302D;
+    --button-hover: #EEDD91;
 }
 
 body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    text-align: center;
     background-color: var(--background-color);
     color: var(--text-color);
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.highlight {
+h1 {
+    margin-top: 35px;
+    font-size: 32px;
+    color: var(--text-color);
+}
+
+h1 .highlight {
     color: var(--highlight-color);
-}
-
-#board {
-    background-color: var(--card-background);
-    border: 1px solid var(--border-color);
-}
-
-.cell {
-    background-color: var(--cell-background);
-    color: var(--text-color);
-    border-color: var(--border-color);
-}
-
-.cell.fixed {
-    background-color: var(--cell-fixed-background);
-}
-
-.cell.selected-cell {
-    background-color: var(--selected-background);
-}
-
-.number {
-    background-color: var(--card-background);
-    color: var(--text-color);
-    border-color: var(--border-color);
-}
-
-.number:hover {
-    background-color: var(--hover-background);
-}
-
-.number.selected {
-    background-color: var(--selected-background);
 }
 
 .theme-toggle {
     position: absolute;
     top: 24px;
     right: 24px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 42px;
     height: 42px;
-
     border: 1px solid var(--border-color);
     border-radius: 12px;
-
     background-color: var(--card-background);
     color: var(--text-color);
-
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -98,21 +109,9 @@ body {
     background-color: var(--hover-background);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background: #2D2D2D;
-    color: #F0F0F0;
-}
-
-h1 {
-    margin-top: 35px;
-    font-size: 32px;
-    color: #F0F0F0;
-}
-
-h1 .highlight {
-    color: #FFF4A1;
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
 }
 
 #board {
@@ -121,8 +120,8 @@ h1 .highlight {
     grid-template-rows: repeat(9, 45px);
     width: fit-content;
     margin: 30px auto 20px;
-    border: 3px solid #222;
-    background: #222;
+    border: 3px solid var(--grid-border);
+    background-color: var(--card-background);
 }
 
 .cell {
@@ -132,33 +131,34 @@ h1 .highlight {
     align-items: center;
     justify-content: center;
     font-size: 21px;
-    background: white;
-    color: #333;
-    border: 1px solid #ccc;
+    background-color: var(--cell-background);
+    color: var(--cell-text);
+    border: 1px solid var(--border-color);
     cursor: pointer;
     user-select: none;
-    transition: background 0.15s;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .cell.fixed {
-    background: #e8eaf0;
-    color: #2D2D2D;
+    background-color: var(--cell-fixed-background);
+    color: var(--cell-fixed-text);
     font-weight: bold;
 }
 
 .cell.selected-cell {
-    background: #FFF9CF;
-    border: 2px solid #FFF4A1;
+    background-color: var(--selected-background);
+    color: var(--selected-text);
+    border: 2px solid var(--selected-border);
 }
 
 .cell[data-col="2"],
 .cell[data-col="5"] {
-    border-right: 3px solid #222;
+    border-right: 3px solid var(--grid-border);
 }
 
 .cell[data-row="2"],
 .cell[data-row="5"] {
-    border-bottom: 3px solid #222;
+    border-bottom: 3px solid var(--grid-border);
 }
 
 #number-selector {
@@ -173,23 +173,26 @@ h1 .highlight {
     height: 43px;
     font-size: 20px;
     font-weight: bold;
-    border: none;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     cursor: pointer;
-    background: white;
-    color: #2D2D2D;
+    background-color: var(--number-background);
+    color: var(--number-text);
     box-shadow: 0 2px 5px #00000015;
-    transition: 0.2s;
+    transition: all 0.2s ease;
 }
 
 .number:hover {
-    background: #FFF9CF;
+    background-color: var(--accent-color);
+    color: #30302D;
+    border-color: var(--selected-border);
     transform: translateY(-2px);
 }
 
 .number.selected {
-    background: #FFF9CF;
-    color: #2D2D2D;
+    background-color: var(--selected-background);
+    color: var(--selected-text);
+    border-color: var(--selected-border);
 }
 
 .notification {
@@ -197,17 +200,14 @@ h1 .highlight {
     max-width: calc(100% - 32px);
     margin: 20px auto;
     padding: 14px 16px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-
     border: 1px solid;
     border-radius: 8px;
     font-size: 14px;
     text-align: left;
-
     animation: notification-appear 0.2s ease;
 }
 
@@ -259,23 +259,26 @@ h1 .highlight {
 #validate,
 #new-game {
     padding: 12px 28px;
-    border: none;
+    border: 1px solid var(--selected-border);
     border-radius: 8px;
-    background: #2583db;
-    color: white;
+    background: var(--button-background);
+    color: var(--button-text);
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.2s ease;
 }
 
 #validate:hover:not(:disabled),
 #new-game:hover {
-    background: #1768b5;
+    background: var(--button-hover);
+    transform: translateY(-2px);
 }
 
 #validate:disabled {
-    background: #aeb8c5;
-    color: #F0F0F0;
+    background: var(--hover-background);
+    color: var(--text-color);
+    border-color: var(--border-color);
     cursor: not-allowed;
+    opacity: 0.5;
 }
