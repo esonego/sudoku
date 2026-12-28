@@ -11,6 +11,7 @@ export interface SudokuEvents {
     onNewGame: () => void;
     onDismissNotification: () => void;
     onValidate: () => void;
+    onToggleTheme: () => void;
 }
 
 export class SudokuComponent {
