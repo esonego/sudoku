@@ -18,11 +18,14 @@ let selectedNumber: number | null = null;
 let selectedCell: SelectedCell | null = null;
 let notification: string | null = null;
 let isWon = false;
+let isStarted = false;
 let isDarkTheme = true;
+
 const sudokuComponent = new SudokuComponent(app, {
     onCellSelect: handleCellSelect,
     onNumberSelect: handleNumberSelect,
     onNewGame: handleNewGame,
+    onStartGame: handleStartGame,
     onDismissNotification: handleDismissNotification,
     onValidate: handleValidate,
     onToggleTheme: toggleTheme,
@@ -42,22 +45,27 @@ function render(): void {
         selectedNumber,
         notification,
         isBoardComplete(),
-        isWon
+        isWon,
+        isStarted
     );
 }
 
+function handleStartGame(): void {
+    isStarted = true;
+    render();
+}
+
 function handleCellSelect(row: number, col: number): void {
-    if (isWon || initialBoard[row][col] !== 0) {
+    if (!isStarted || isWon || initialBoard[row][col] !== 0) {
         return;
     }
 
     selectedCell = { row, col };
-
     render();
 }
 
 function handleNumberSelect(number: number): void {
-    if (isWon || selectedCell === null) {
+    if (!isStarted || isWon || selectedCell === null) {
         return;
     }
 
@@ -84,7 +92,7 @@ function handleNumberSelect(number: number): void {
 }
 
 function handleValidate(): void {
-    if (!isBoardComplete() || isWon) {
+    if (!isStarted || !isBoardComplete() || isWon) {
         return;
     }
 
@@ -94,12 +102,12 @@ function handleValidate(): void {
         )
     );
 
-    if (isCorrect) {""
+    if (isCorrect) {
         isWon = true;
         notification = 'Boa! Você completou o Sudoku :)';
     } else {
         notification =
-            'Ainda existem está faltando algo :( Corrija o tabuleiro e tente outra vez!';
+            'Ainda existem erros. Corrija o tabuleiro e tente outra vez!';
     }
 
     render();
@@ -121,6 +129,7 @@ function handleNewGame(): void {
     selectedCell = null;
     notification = null;
     isWon = false;
+    isStarted = false;
 
     render();
 }

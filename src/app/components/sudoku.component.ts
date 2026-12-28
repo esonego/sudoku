@@ -1,4 +1,3 @@
-
 import { SudokuBoard } from '../models/sudoku.model';
 
 export interface SelectedCell {
