@@ -396,3 +396,29 @@ h1 .highlight {
         font-size: 22px;
     }
 }
+
+.timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    margin: 25px auto 0;
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-background);
+}
+
+.timer-label {
+    color: var(--text-color);
+    opacity: 0.65;
+    font-size: 14px;
+}
+
+#timer {
+    color: var(--highlight-color);
+    font-size: 20px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
