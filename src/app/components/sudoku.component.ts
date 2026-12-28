@@ -133,12 +133,13 @@ export class SudokuComponent {
 
                 this.events.onCellSelect(row, col);
             });
-                this.app
-                .querySelector<HTMLButtonElement>('.notification-close')
-                ?.addEventListener('click', () => {
-                    this.events.onDismissNotification();
-                });
         });
+
+        this.app
+            .querySelector<HTMLButtonElement>('.notification-close')
+            ?.addEventListener('click', () => {
+                this.events.onDismissNotification();
+            });
 
         const numberButtons =
             this.app.querySelectorAll<HTMLButtonElement>('.number');
