@@ -162,5 +162,11 @@ export class SudokuComponent {
             ?.addEventListener('click', () => {
                 this.events.onValidate();
             });
+
+        this.app
+            .querySelector<HTMLButtonElement>('#theme-toggle')
+            ?.addEventListener('click', () => {
+                this.events.onToggleTheme();
+            });
     }
 }
