@@ -29,7 +29,8 @@ export class SudokuComponent {
         notification: string | null,
         isComplete: boolean,
         isWon: boolean,
-        isStarted: boolean
+        isStarted: boolean,
+        elapsedTime: string
     ): void {
         this.app.innerHTML = `
         <main class="game-container">
@@ -83,6 +84,11 @@ export class SudokuComponent {
                         </button>
                     </div>
                 ` : ''}
+    
+                <div class="timer">
+                    <span class="timer-label">Tempo</span>
+                    <span id="timer">${elapsedTime}</span>
+                </div>
 
                 <div id="board">
                     ${board.map((row, rowIndex) =>
@@ -196,5 +202,13 @@ export class SudokuComponent {
             ?.addEventListener('click', () => {
                 this.events.onToggleTheme();
             });
+    }
+
+    updateTimer(time: string): void {
+        const timer = this.app.querySelector<HTMLSpanElement>('#timer');
+
+        if (timer) {
+            timer.textContent = time;
+        }
     }
 }
