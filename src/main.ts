@@ -18,12 +18,14 @@ let selectedNumber: number | null = null;
 let selectedCell: SelectedCell | null = null;
 let notification: string | null = null;
 let isWon = false;
+let isDarkTheme = true;
 const sudokuComponent = new SudokuComponent(app, {
     onCellSelect: handleCellSelect,
     onNumberSelect: handleNumberSelect,
     onNewGame: handleNewGame,
     onDismissNotification: handleDismissNotification,
-    onValidate: handleValidate
+    onValidate: handleValidate,
+    onToggleTheme: toggleTheme,
 });
 
 function isBoardComplete(): boolean {
@@ -119,6 +121,14 @@ function handleNewGame(): void {
     selectedCell = null;
     notification = null;
     isWon = false;
+
+    render();
+}
+
+function toggleTheme(): void {
+    isDarkTheme = !isDarkTheme;
+
+    document.body.classList.toggle('light-theme', !isDarkTheme);
 
     render();
 }
