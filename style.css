@@ -200,23 +200,18 @@ h1 .highlight {
     max-width: calc(100% - 32px);
     margin: 20px auto;
     padding: 14px 18px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-
     border: 1px solid var(--border-color);
     border-left: 3px solid var(--accent-color);
     border-radius: 6px;
-
     background: var(--card-background);
     color: var(--text-color);
-
     font-size: 14px;
     line-height: 1.5;
     text-align: left;
-
     animation: notification-appear 0.2s ease;
 }
 
@@ -260,7 +255,7 @@ h1 .highlight {
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin: 25px auto;
+    margin: 25px auto 0;
 }
 
 #validate,
@@ -288,4 +283,26 @@ h1 .highlight {
     border-color: var(--border-color);
     cursor: not-allowed;
     opacity: 0.5;
+}
+
+.footer {
+    margin-top: 55px;
+    padding: 10px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+.footer p {
+    margin: 0 0 3px;
+}
+
+.footer strong {
+    color: var(--accent-color);
+}
+
+.footer span {
+    opacity: 0.6;
+    font-size: 10px;
 }
