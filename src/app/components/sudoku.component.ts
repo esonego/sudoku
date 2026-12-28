@@ -118,6 +118,10 @@ export class SudokuComponent {
                 </button>
             ` : ''}
         </div>
+        
+        <footer class="footer">
+            <p><span>Sudoku diário - </span>Desenvolvido por <strong>Eric Sonego.</strong></p>
+        </footer>
     `;
 
         this.bindEvents();
