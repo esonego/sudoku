@@ -31,6 +31,29 @@ export class SudokuComponent {
         this.app.innerHTML = `
         <h1>Exercite o cérebro com <span class="highlight">Sudoku Diário!</span></h1>
 
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.42 1.42"/>
+                <path d="m17.65 17.65 1.42 1.42"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.35 17.65-1.42 1.42"/>
+                <path d="m19.07 4.93-1.42 1.42"/>
+            </svg>
+        </button>
+
         ${notification ? `
             <div class="notification ${isWon ? 'success' : 'error'}">
                 <span>${notification}</span>

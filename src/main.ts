@@ -92,7 +92,7 @@ function handleValidate(): void {
         )
     );
 
-    if (isCorrect) {
+    if (isCorrect) {""
         isWon = true;
         notification = 'Boa! Você completou o Sudoku :)';
     } else {
