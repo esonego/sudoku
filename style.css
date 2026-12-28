@@ -29,6 +29,76 @@ body.light-theme {
 }
 
 body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.highlight {
+    color: var(--highlight-color);
+}
+
+#board {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+}
+
+.cell {
+    background-color: var(--cell-background);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.cell.fixed {
+    background-color: var(--cell-fixed-background);
+}
+
+.cell.selected-cell {
+    background-color: var(--selected-background);
+}
+
+.number {
+    background-color: var(--card-background);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.number:hover {
+    background-color: var(--hover-background);
+}
+
+.number.selected {
+    background-color: var(--selected-background);
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background-color: var(--card-background);
+    color: var(--text-color);
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    background-color: var(--hover-background);
+}
+
+body {
     font-family: Arial, sans-serif;
     text-align: center;
     background: #2D2D2D;
