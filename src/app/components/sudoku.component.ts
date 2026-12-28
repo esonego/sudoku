@@ -10,6 +10,7 @@ export interface SudokuEvents {
     onCellSelect: (row: number, col: number) => void;
     onNumberSelect: (number: number) => void;
     onNewGame: () => void;
+    onStartGame: () => void;
     onDismissNotification: () => void;
     onValidate: () => void;
     onToggleTheme: () => void;
@@ -28,7 +29,8 @@ export class SudokuComponent {
         selectedNumber: number | null,
         notification: string | null,
         isComplete: boolean,
-        isWon: boolean
+        isWon: boolean,
+        isStarted: boolean
     ): void {
         this.app.innerHTML = `
         <main class="game-container">
@@ -57,22 +59,34 @@ export class SudokuComponent {
                 </svg>
             </button>
 
-            ${notification ? `
-                <div class="notification ${isWon ? 'success' : 'error'}">
-                    <span>${notification}</span>
+            ${!isStarted ? `
+                <section class="start-screen">
+                    <div class="start-content">
+                        <h2>Pronto para jogar?</h2>
+                        <p>Prepare-se para exercitar o cérebro e completar o desafio de hoje.</p>
 
-                    <button
-                        class="notification-close"
-                        type="button"
-                        aria-label="Fechar aviso"
-                    >
-                        &times;
-                    </button>
-                </div>
-            ` : ''}
+                        <button id="start-game" type="button">
+                            Iniciar partida
+                        </button>
+                    </div>
+                </section>
+            ` : `
+                ${notification ? `
+                    <div class="notification ${isWon ? 'success' : 'error'}">
+                        <span>${notification}</span>
 
-            <div id="board">
-                ${board.map((row, rowIndex) =>
+                        <button
+                            class="notification-close"
+                            type="button"
+                            aria-label="Fechar aviso"
+                        >
+                            &times;
+                        </button>
+                    </div>
+                ` : ''}
+
+                <div id="board">
+                    ${board.map((row, rowIndex) =>
             row.map((num, colIndex) => {
                 const isFixed = initialBoard[rowIndex][colIndex] !== 0;
                 const isSelected =
@@ -80,46 +94,47 @@ export class SudokuComponent {
                     selectedCell?.col === colIndex;
 
                 return `
-                            <div
-                                class="cell
-                                    ${isFixed ? 'fixed' : ''}
-                                    ${isSelected ? 'selected-cell' : ''}"
-                                data-row="${rowIndex}"
-                                data-col="${colIndex}"
-                            >
-                                ${num === 0 ? '' : num}
-                            </div>
-                        `;
+                                <div
+                                    class="cell
+                                        ${isFixed ? 'fixed' : ''}
+                                        ${isSelected ? 'selected-cell' : ''}"
+                                    data-row="${rowIndex}"
+                                    data-col="${colIndex}"
+                                >
+                                    ${num === 0 ? '' : num}
+                                </div>
+                            `;
             }).join('')
         ).join('')}
-            </div>
+                </div>
 
-            <div id="number-selector">
-                ${Array.from({ length: 9 }, (_, i) => i + 1)
+                <div id="number-selector">
+                    ${Array.from({ length: 9 }, (_, i) => i + 1)
             .map(num => `
+                            <button
+                                class="number ${selectedNumber === num ? 'selected' : ''}"
+                                data-number="${num}"
+                                type="button">
+                                ${num}
+                            </button>
+                        `).join('')}
+                </div>
+
+                <div class="game-actions">
                     <button
-                        class="number ${selectedNumber === num ? 'selected' : ''}"
-                        data-number="${num}"
-                        type="button">
-                        ${num}
+                        id="validate"
+                        type="button"
+                        ${!isComplete || isWon ? 'disabled' : ''}>
+                        Confirmar resposta
                     </button>
-                `).join('')}
-            </div>
 
-            <div class="game-actions">
-                <button
-                    id="validate"
-                    type="button"
-                    ${!isComplete || isWon ? 'disabled' : ''}>
-                    Confirmar resposta
-                </button>
-
-                ${isWon ? `
-                    <button id="new-game" type="button">
-                        Jogar novamente
-                    </button>
-                ` : ''}
-            </div>
+                    ${isWon ? `
+                        <button id="new-game" type="button">
+                            Jogar novamente
+                        </button>
+                    ` : ''}
+                </div>
+            `}
         </main>
 
         <footer class="footer">
@@ -131,6 +146,12 @@ export class SudokuComponent {
     }
 
     private bindEvents(): void {
+        this.app
+            .querySelector<HTMLButtonElement>('#start-game')
+            ?.addEventListener('click', () => {
+                this.events.onStartGame();
+            });
+
         const cells = this.app.querySelectorAll<HTMLDivElement>('.cell');
 
         cells.forEach(cell => {
