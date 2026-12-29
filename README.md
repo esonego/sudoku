@@ -8,6 +8,17 @@ Para ser algo simples, intuitivo e fácil de utilizar!
 ## Tecnologias utilizadas
 <p align="left"><img src="https://skillicons.dev/icons?i=nodejs,npm,vite,html,css,typescript" /> </p>
 
+## Demonstração
+
+### Tema escuro
+![Sudoku - Tema escuro](docs/images/sudoku-tema-escuro.jpg)
+
+### Tema claro
+![Sudoku - Tema claro](docs/images/sudoku-tema-claro.jpg)
+
+### Gameplay
+![Demonstração do Sudoku](docs/gifs/sudoku-gameplay-demo.gif)
+
 ## Como executar
 
 1) Clone o repositório
